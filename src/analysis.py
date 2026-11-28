@@ -35,7 +35,7 @@ def handle_missing(df, fill_median, fill_mode):
 
     print('После:', df.shape, f'пропусков: {df.isnull().sum().sum()}')
 
-def compute_correlations(df, pairs)
+def compute_correlations(df, pairs):
 
     for c1, c2 in pairs:
         clean = df[[c1, c2]].dropna()
@@ -43,8 +43,13 @@ def compute_correlations(df, pairs)
         s_corr, _ = spearmanr(clean[c1], clean[c2])
         print(f'{c1} vs {c2}:  Пирсон r={p_corr:.3f}  Спирмен p={s_corr:.3f}')
 
+def groupby_stats(df, group, cols):
+    print('Средние по видам:')
+    print(penguins.groupby(group)[cols].mean().round(1))
+
 if __name__ == "__main__":
     penguins = sns.load_dataset('penguins')
     analyze_missing(penguins)
     handle_missing(penguins, fill_median=['bill_length_mm','bill_depth_mm','flipper_length_mm','body_mass_g'], fill_mode=['sex'])
     compute_correlations(penguins, [('bill_length_mm','flipper_length_mm'), ('flipper_length_mm','body_mass_g'), ('bill_length_mm','bill_depth_mm')])
+    print(groupby_stats(penguins, 'species', ['bill_length_mm','body_mass_g']))
