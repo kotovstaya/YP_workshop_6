@@ -19,5 +19,32 @@ def analyze_missing(df):
     print('\n=== Категориальные столбцы ===')
     print(df.describe(include=['object', 'category']))
 
+
+def handle_missing(df, fill_median, fill_mode):
+    for col in fill_median:
+        if df[col].isnull().any():
+            med = df[col].median()
+            df[col] = df[col].fillna(med)
+            print(f'  {col}: заполнено медианой ({med:.1f})')
+
+    for col in fill_mode:
+        if df[col].isnull().any():
+            mode_val = df[col].mode()[0]
+            df[col] = df[col].fillna(mode_val)
+            print(f'  {col}: заполнено модой ({mode_val})')
+
+    print('После:', df.shape, f'пропусков: {df.isnull().sum().sum()}')
+
+def compute_correlations(df, pairs)
+
+    for c1, c2 in pairs:
+        clean = df[[c1, c2]].dropna()
+        p_corr, _ = pearsonr(clean[c1], clean[c2])
+        s_corr, _ = spearmanr(clean[c1], clean[c2])
+        print(f'{c1} vs {c2}:  Пирсон r={p_corr:.3f}  Спирмен p={s_corr:.3f}')
+
 if __name__ == "__main__":
-    analyze_missing(sns.load_dataset('penguins'))
+    penguins = sns.load_dataset('penguins')
+    analyze_missing(penguins)
+    handle_missing(penguins, fill_median=['bill_length_mm','bill_depth_mm','flipper_length_mm','body_mass_g'], fill_mode=['sex'])
+    compute_correlations(penguins, [('bill_length_mm','flipper_length_mm'), ('flipper_length_mm','body_mass_g'), ('bill_length_mm','bill_depth_mm')])
