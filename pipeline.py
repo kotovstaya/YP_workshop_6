@@ -1,8 +1,8 @@
 from src.data_loader import load_data
 from src.analysis import analyze_missing, handle_missing, compute_correlations, groupby_stats
-from src.charts import plot_histograms, plot_boxplots, plot_bars,  plot_heatmap, plot_scatter
+from src.charts import plot_histograms, plot_boxplots,  plot_heatmap, plot_scatter
 
-if __name__ == "__name__":
+if __name__ == "__main__":
     penguins = load_data('penguins')
     analyze_missing(penguins)
     handle_missing(penguins, fill_median=['bill_length_mm','bill_depth_mm','flipper_length_mm','body_mass_g'], fill_mode=['sex'])

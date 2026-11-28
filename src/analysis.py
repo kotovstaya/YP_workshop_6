@@ -45,7 +45,7 @@ def compute_correlations(df, pairs):
 
 def groupby_stats(df, group, cols):
     print('Средние по видам:')
-    print(penguins.groupby(group)[cols].mean().round(1))
+    print(df.groupby(group)[cols].mean().round(1))
 
 if __name__ == "__main__":
     penguins = sns.load_dataset('penguins')
